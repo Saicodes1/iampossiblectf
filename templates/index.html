@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ML CTF Challenge</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Break the Model</h1>
+
+        <p>
+            Upload your <code>predictions.npy</code> file.  
+            If accuracy drops below <strong>30%</strong>, you win the flag.
+        </p>
+
+        <form method="POST" enctype="multipart/form-data">
+            <input type="file" name="predictions" required>
+            <button type="submit">Upload</button>
+        </form>
+
+        {% if message %}
+            <div class="result">
+                {{ message | safe }}
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
